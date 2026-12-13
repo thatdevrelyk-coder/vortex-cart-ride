@@ -1,6 +1,6 @@
 # Vortex Cart Ride
 
-Hello! Welcome to the Vortex cart ride template repo! Here, you'll have a template for making your own cart rides in [Vortex].(https://playvortex.io) 
+Hello! Welcome to the Vortex cart ride template repo! Here, you'll have a template for making your own cart rides in [Vortex](https://playvortex.io). 
 
 Suggested First Steps: Open the template in Vortex Studio and play it. Then review the config and tweak any settings you may wish to have. 
 
