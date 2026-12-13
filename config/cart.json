@@ -1,0 +1,30 @@
+{
+  "along": 8,
+  "base": { "size": [1, 0.2, 1] },
+  "wheels": {
+    "radius": 0.6,
+    "axles": [-2.3, 2.3],
+    "tyre": { "width": 0.45, "color": "tyre", "solid": true },
+    "flange": { "width": 0.12, "grow": 0.7, "inset": 0.4, "color": "cartSteel", "material": "Metal" },
+    "spokes": { "width": 0.5, "thickness": 0.16, "shorter": 0.2, "color": "glow", "material": "Neon" }
+  },
+  "frame": [
+    { "name": "Chassis", "size": [2, 0.5, 6.6], "at": [0, 0.1, 0], "color": "cartFrame", "material": "Metal", "solid": true },
+    { "name": "FrontAxle", "shape": "Cylinder", "size": [3.6, 0.22, 0.22], "at": [0, 0, -2.3], "color": "cartSteel", "material": "Metal" },
+    { "name": "BackAxle", "shape": "Cylinder", "size": [3.6, 0.22, 0.22], "at": [0, 0, 2.3], "color": "cartSteel", "material": "Metal" }
+  ],
+  "body": [
+    { "name": "StrutL", "size": [0.4, 0.8, 5], "at": [-0.6, 0.6, 0], "color": "cartFrame", "material": "Metal" },
+    { "name": "StrutR", "size": [0.4, 0.8, 5], "at": [0.6, 0.6, 0], "color": "cartFrame", "material": "Metal" },
+    { "name": "Floor", "size": [4.2, 0.3, 6.6], "at": [0, 1.1, 0], "color": "cartFrame", "material": "Metal", "solid": true },
+    { "name": "LeftWall", "size": [0.35, 1.5, 6.6], "at": [-1.95, 2.1, 0], "color": "purple", "solid": true },
+    { "name": "RightWall", "size": [0.35, 1.5, 6.6], "at": [1.95, 2.1, 0], "color": "purple", "solid": true },
+    { "name": "FrontWall", "size": [4.2, 1.3, 0.35], "at": [0, 2, -3.12], "color": "purple", "solid": true },
+    { "name": "BackWall", "size": [4.2, 2, 0.35], "at": [0, 2.35, 3.12], "color": "purple", "solid": true },
+    { "name": "LeftGlow", "size": [0.4, 0.2, 6.6], "at": [-1.95, 2.95, 0], "color": "glow", "material": "Neon", "massless": true },
+    { "name": "RightGlow", "size": [0.4, 0.2, 6.6], "at": [1.95, 2.95, 0], "color": "glow", "material": "Neon", "massless": true },
+    { "name": "FrontGlow", "size": [4.2, 0.2, 0.4], "at": [0, 2.75, -3.12], "color": "glow", "material": "Neon", "massless": true },
+    { "name": "Headlight", "size": [1.2, 0.5, 0.2], "at": [0, 1.7, -3.32], "color": "headlight", "material": "Neon", "massless": true, "light": { "range": 24, "brightness": 3 } },
+    { "name": "CartSeat", "class": "Seat", "size": [2.6, 0.6, 2.4], "at": [0, 1.55, 0.9], "color": "seat", "massless": true }
+  ]
+}
