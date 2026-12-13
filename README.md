@@ -60,9 +60,9 @@ ReplicatedStorage
 ServerScriptService
   CartRide              runs the carts
 StarterGui
-  CartHUD               the driver's panel, the controls hint and the message banner
+  CartHUD               a basic example HUD: restyle it or build your own (see The HUD)
 StarterPlayerScripts
-  CartHUD               reads your keys and fills in the panel
+  CartHUD               reads your keys and fills in your HUD
   CartSmoother          draws the carts and obstacles smoothly and moves the camera
 ```
 
@@ -75,7 +75,7 @@ Everything in this table is done in Studio. Only a new track shape needs the gen
 | How the cart drives, tips, flies and crashes | Edit `ReplicatedStorage.CartRide.Settings` (see [Settings](#settings)) |
 | Any message, label, colour or key | `Settings`: the `Messages`, `Hud`, `Prompt`, `Leaderboard` and `Controls` groups |
 | The cart's look | Edit `Workspace.Station.Cart` (see [The cart](#the-cart)) |
-| The HUD's look | Edit `StarterGui.CartHUD`. Keep the names of the panel's parts: the script finds them by name |
+| The HUD | Restyle or replace `StarterGui.CartHUD` (see [The HUD](#the-hud)) |
 | Where the Ride Button and spawn are | Move `Station.RideButton` and the `SpawnLocation` |
 | Obstacles | Add parts or models to `Workspace.Obstacles` (see [Obstacles](#obstacles)) |
 | Scenery | Build it anywhere. Carts only hit obstacles, so scenery never gets in their way |
@@ -183,20 +183,20 @@ A missing or misspelt setting will stop the game with an error. For example: `Ca
 
 **Leaderboard**: the names of the leaderboard's columns (`Rides`, `Best`, `Crashes`), and `NoBest`, what Best shows before your first finish (`-`).
 
-**Messages**: the banner messages: `Finished`, `NewCart`, `Flung`, `TippedOver`, `Buffers`, `OffTheEnd`, `MissedRails`, `LandedOnSide`, `AxleSnapped`, `CartCrash`, `CartRammed`, `HitWreck` and `StationBusy`.
+**Messages**: the banner messages: `Finished`, `NewCart`, `Flung`, `TippedOver`, `OffTheEnd`, `MissedRails`, `LandedOnSide`, `AxleSnapped`, `CartCrash`, `CartRammed`, `HitWreck` and `StationBusy`.
 - `{time}` in `Finished` becomes the ride's time.
 - `{obstacle}` in `Flung` becomes the obstacle's name.
-- A crash message is followed by `NewCart`.
+- A crash message is followed by `NewCart`. Smashing into the buffers at the end of the track has no message of its own, so it shows just `NewCart`.
 - `ShowFor` (4) is how long a message stays up.
 
 **Hud**
 
 | Setting | Default | What it does |
 |---|---|---|
-| `Airtime`, `TwoWheels`, `Wheelspin`, `Skidding` | `AIRTIME!`, `TWO WHEELS!`, `WHEELSPIN`, `SKIDDING` | what the panel says the cart is doing |
-| `Flung`, `Crashed` | `FLUNG!`, `CRASHED` | shown in place of the time |
-| `TextColor`, `WarningColor`, `CrashColor` | white, yellow, red | the panel's colours |
-| `TwoWheelsAt` | 0.03 | how far the cart tips before the panel says `TwoWheels` |
+| `Gui` | `CartHUD` | the name of the ScreenGui in `StarterGui` the HUD script fills in |
+| `Airtime`, `TwoWheels`, `Wheelspin`, `Skidding` | `AIRTIME!`, `TWO WHEELS!`, `WHEELSPIN`, `SKIDDING` | what the `State` label says the cart is doing |
+| `WarningColor` | yellow | the colour the `GForce` label turns past `HighG` or `LowG`. Otherwise labels keep the colour you gave them |
+| `TwoWheelsAt` | 0.03 | how far the cart tips before the `State` label says `TwoWheels` |
 | `HighG`, `LowG` | 3, 0.2 | the g-force turns yellow above and below these |
 | `AirtimeAfter` | 0.1 | how long a cart must be in the air before it counts as airtime |
 | `GForceSmoothing` | 8 | how quickly the g-force reading follows the real one |
@@ -253,11 +253,28 @@ A missing or misspelt setting will stop the game with an error. For example: `Ca
 
 Lights, decals and anything else inside a part come along with it. The template's cart is 4.2 studs wide and 6.6 long. A much bigger cart needs bigger `Flings.HitBox` and `Crashes.CartLength` values, and a taller one a bigger `Tipping.CentreHeight`.
 
+## The HUD
+
+`StarterGui.CartHUD` is a super basic example HUD with one of everything the HUD script fills in. Restyle it, move things around, or delete it all and build your own. The HUD script finds things in it by name, anywhere inside it, so you can group them in frames however you like. Use any of these names and leave out the ones you don't want. Driving with the keys in `Settings.Controls` works with no HUD at all.
+
+| Name | Make it a | What the script does with it |
+|---|---|---|
+| `Speed` | TextLabel | shows the speed in studs per second |
+| `Time` | TextLabel | shows the ride time |
+| `GForce` | TextLabel | shows the g-force, such as `1.2 g`, in `Hud.WarningColor` when it's past `HighG` or `LowG` |
+| `State` | TextLabel | shows what the cart is doing (`AIRTIME!`, `TWO WHEELS!`, `WHEELSPIN`, `SKIDDING`), empty otherwise |
+| `Toast` | TextLabel | shows the ride's messages, such as your finish time and why you crashed, for `Messages.ShowFor` seconds. Turn its Visible off so it only appears with a message |
+| `Go`, `Back` | TextButton or ImageButton | drives and brakes while held |
+| `NewCart`, `HopOut` | TextButton or ImageButton | gets a new cart, hops out |
+| `Panel`, `Hint` | anything | shown only while you're in a cart, hidden otherwise |
+
+Put everything that only matters while riding inside `Panel`. Labels keep the text colour you give them. Only `GForce` changes, to `Hud.WarningColor`, when the g-force is extreme. To use a ScreenGui with another name, change `Hud.Gui`.
+
 ## Obstacles
 
 Carts are moved by the ride's script, not the physics engine, so carts only hit what is in the Folder `Workspace.Obstacles`. Put parts or models there.
 
-The moment a cart touches one, the cart is flung, rider and all. It is pushed away from where they touched and thrown upwards, harder the harder they met. A sideways hit rolls it over. If it comes down with its wheels on the rails it bounces and carries on. Anywhere else it tumbles off the track with you still in it, the panel says FLUNG!, and R gets you a new cart. A fling isn't a crash: it doesn't count on the leaderboard.
+The moment a cart touches one, the cart is flung, rider and all. It is pushed away from where they touched and thrown upwards, harder the harder they met. A sideways hit rolls it over. If it comes down with its wheels on the rails it bounces and carries on. Anywhere else it tumbles off the track with you still in it, the ride's `Flung` message says what hit you, and R gets you a new cart. A fling isn't a crash: it doesn't count on the leaderboard.
 
 The name says how an obstacle moves. Capitals don't matter, and the word can be anywhere in the name:
 
@@ -329,7 +346,7 @@ The generator also updates places made with older versions of this template. It 
 | [track.json](config/track.json) | the template's track points and finish; how the track is built: rails, ties, the spine, supports, banking, the point markers; and the limits for the warnings | every build. With `--points`, the points come from your place instead |
 | [cart.json](config/cart.json) | the cart: its wheels, frame and body parts | new places only |
 | [place.json](config/place.json) | the output file, ground, spawn pad, station and obstacles | new places only (and `output` always) |
-| [hud.json](config/hud.json) | the HUD's panel, buttons, labels and fonts | new places only |
+| [hud.json](config/hud.json) | the example HUD: each item's name, class, size, position and colours | new places only |
 | [colors.json](config/colors.json) | the named colours the other files use, such as `"color": "purple"` | every build |
 
 ## Testing your ride
@@ -357,7 +374,7 @@ node build.mjs "Ride Test.vrtx" --points "My Ride.vrtx" --self-test
 | [CartTrack](ride/CartTrack.module.luau) | The track's smooth curve, from `TrackData`, and where each part of a cart goes for a given position, tip and sway |
 | [Obstacles](ride/Obstacles.module.luau) | Where each obstacle is at any moment, and whether a cart touches it |
 | [CartSmoother](ride/CartSmoother.client.luau) | Draws every cart and obstacle smoothly each frame, seats you, and moves the camera |
-| [CartHUD](ride/CartHUD.client.luau) | Reads your keys and the on-screen buttons, and fills in the driver's panel |
+| [CartHUD](ride/CartHUD.client.luau) | Reads your keys and your HUD's buttons, and fills in your HUD |
 | [Settings](ride/Settings.module.luau) | The values every script reads |
 
 A cart on the rails is never handed to the physics engine. Physics hinges don't hold wheels on reliably, so the server rolls each cart along the track's curve itself. Its wheels turn on virtual axles at exactly the speed it rolls. Each step, the server:

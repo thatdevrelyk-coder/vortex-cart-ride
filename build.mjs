@@ -290,48 +290,26 @@ function supports() {
 }
 
 const udim2 = (v) => ({ UDim2: v });
-const corner = (px) => ({ className: "UICorner", name: "Corner", properties: { CornerRadius: { UDim: [0, px] } } });
 
 function hudItem(o) {
+  const text = o.class === "TextLabel" || o.class === "TextButton";
   return {
-    className: o.button ? "TextButton" : "TextLabel",
+    className: o.class,
     name: o.name,
     properties: {
-      Text: o.text ?? "",
-      Font: { Enum: `Font.${o.font ?? HUD.font}` },
-      TextScaled: true,
-      TextColor3: color(o.color ?? HUD.textColor),
-      ...(o.background ? { BackgroundColor3: color(o.background) } : { BackgroundTransparency: 1 }),
       Size: udim2(o.size),
       Position: udim2(o.position),
       ...(o.anchor ? { AnchorPoint: { Vector2: o.anchor } } : {}),
+      ...(o.background ? { BackgroundColor3: color(o.background), BackgroundTransparency: o.transparency ?? 0 } : { BackgroundTransparency: 1 }),
+      ...(text ? { Text: o.text ?? "", TextScaled: true, TextColor3: color(o.color ?? "white") } : {}),
       ...(o.hidden ? { Visible: false } : {}),
     },
-    children: o.background ? [corner(HUD.buttonCorner)] : [],
+    children: (o.children ?? []).map(hudItem),
   };
 }
 
 function hud() {
-  const P = HUD.panel;
-  const panel = {
-    className: "Frame",
-    name: "Panel",
-    properties: {
-      Size: udim2(P.size),
-      AnchorPoint: { Vector2: P.anchor },
-      Position: udim2(P.position),
-      BackgroundColor3: color(P.color),
-      BackgroundTransparency: P.transparency,
-      Visible: false,
-    },
-    children: [corner(P.corner), ...HUD.items.filter((o) => o.in === "Panel").map(hudItem)],
-  };
-  return {
-    className: "ScreenGui",
-    name: "CartHUD",
-    properties: { ResetOnSpawn: false },
-    children: [panel, ...HUD.items.filter((o) => o.in !== "Panel").map(hudItem)],
-  };
+  return { className: "ScreenGui", name: HUD.name, properties: { ResetOnSpawn: false }, children: HUD.items.map(hudItem) };
 }
 
 function besideStart(o) {
