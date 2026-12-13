@@ -1,0 +1,52 @@
+{
+  "output": "~/Documents/Vortex Studio/My Cart Ride.vrtx",
+  "ground": { "size": [700, 4, 500], "position": [110, -2, -90], "color": "grass", "material": "Grass" },
+  "spawn": { "beside": 11, "along": 6, "up": 0, "size": [6, 1, 6], "color": "purple" },
+  "station": {
+    "beside": 5,
+    "along": 4,
+    "up": 1,
+    "button": { "size": [1.6, 3, 1.6], "color": "panel" },
+    "glow": { "size": [1.8, 0.3, 1.8], "above": 1.65, "color": "glow", "material": "Neon" },
+    "label": { "text": "Press E for a cart", "size": [0, 180, 0, 40], "maxDistance": 600, "font": "Fredoka", "color": "glow", "outline": "outline" }
+  },
+  "obstacles": [
+    {
+      "name": "Slide block",
+      "near": [0, 6, 0],
+      "values": { "Distance": 12, "Period": 3 },
+      "parts": [{ "size": [3, 3, 3], "at": [0, 2, 0], "color": "red" }]
+    },
+    {
+      "name": "Swing hammer",
+      "near": [128, 9, -100],
+      "pivot": [0, 13, 0],
+      "values": { "Angle": 60, "Period": 3 },
+      "parts": [
+        { "name": "Arm", "size": [0.6, 10, 0.6], "at": [0, 8, 0], "color": "steel" },
+        { "name": "Head", "size": [2.4, 3, 4], "at": [0, 2.2, 0], "color": "red" }
+      ]
+    },
+    {
+      "name": "Hammer frame",
+      "near": [128, 9, -100],
+      "parts": [
+        { "name": "PostL", "size": [1, 0, 1], "at": [-12.5, 0, 0], "fromGround": 14, "color": "steel" },
+        { "name": "PostR", "size": [1, 0, 1], "at": [12.5, 0, 0], "fromGround": 14, "color": "steel" },
+        { "name": "Beam", "size": [26, 1, 1], "at": [0, 13.5, 0], "color": "steel" }
+      ]
+    },
+    {
+      "name": "Spin sweeper",
+      "near": [30, 6, -22],
+      "pivot": [7, 2.5, 0],
+      "values": { "Period": 4 },
+      "parts": [{ "name": "Arm", "size": [10, 1, 1.2], "at": [2, 2.5, 0], "color": "red" }]
+    },
+    {
+      "name": "Sweeper post",
+      "near": [30, 6, -22],
+      "parts": [{ "size": [1, 0, 1], "at": [7, 0, 0], "fromGround": 2, "color": "steel" }]
+    }
+  ]
+}
