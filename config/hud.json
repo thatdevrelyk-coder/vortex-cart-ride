@@ -1,0 +1,17 @@
+{
+  "name": "CartHUD",
+  "items": [
+    { "name": "Panel", "class": "Frame", "size": [0, 360, 0, 130], "position": [0.5, 0, 1, -16], "anchor": [0.5, 1], "background": "panel", "transparency": 0.25, "hidden": true, "children": [
+      { "name": "Speed", "class": "TextLabel", "text": "0", "size": [0, 120, 0, 36], "position": [0.5, 0, 0, 6], "anchor": [0.5, 0] },
+      { "name": "Time", "class": "TextLabel", "text": "0:00.0", "size": [0, 120, 0, 18], "position": [0.5, 0, 0, 44], "anchor": [0.5, 0] },
+      { "name": "GForce", "class": "TextLabel", "text": "1.0 g", "size": [0, 80, 0, 18], "position": [0, 10, 0, 60] },
+      { "name": "State", "class": "TextLabel", "text": "", "color": "yellow", "size": [0, 180, 0, 20], "position": [0.5, 0, 0, 66], "anchor": [0.5, 0] },
+      { "name": "Back", "class": "TextButton", "text": "Back", "background": "purple", "size": [0, 80, 0, 40], "position": [0, 10, 0, 10] },
+      { "name": "Go", "class": "TextButton", "text": "Go", "background": "purple", "size": [0, 80, 0, 40], "position": [1, -10, 0, 10], "anchor": [1, 0] },
+      { "name": "NewCart", "class": "TextButton", "text": "New cart (R)", "background": "deep", "size": [0, 160, 0, 26], "position": [0, 10, 1, -34] },
+      { "name": "HopOut", "class": "TextButton", "text": "Hop out (Space)", "background": "deep", "size": [0, 160, 0, 26], "position": [1, -10, 1, -34], "anchor": [1, 0] }
+    ] },
+    { "name": "Hint", "class": "TextLabel", "text": "W / S or the arrow keys to drive. Right-drag to look, scroll to zoom.", "size": [0, 520, 0, 18], "position": [0.5, 0, 1, -154], "anchor": [0.5, 1], "hidden": true },
+    { "name": "Toast", "class": "TextLabel", "text": "", "color": "yellow", "background": "panel", "transparency": 0.25, "size": [0, 460, 0, 40], "position": [0.5, 0, 0, 80], "anchor": [0.5, 0], "hidden": true }
+  ]
+}
