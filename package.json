@@ -1,0 +1,15 @@
+{
+  "name": "vortex-cart-ride",
+  "version": "1.0.0",
+  "description": "A drive-it-yourself cart ride template for Vortex: scripted cart physics, moving obstacles that fling you, and a generator that builds the track from points you place in Vortex Studio.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "template": "node build.mjs \"Cart Ride Template.vrtx\"",
+    "test": "node --test test/"
+  }
+}
