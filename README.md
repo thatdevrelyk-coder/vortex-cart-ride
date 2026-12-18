@@ -1,5 +1,5 @@
 # Vortex Cart Ride
-
+# NOTE: AS OF NOW, THE GENERATOR WILL ONLY WORK ON MAC
 Hello! Welcome to the Vortex cart ride template repo! Here, you'll have a template for making your own cart rides in [Vortex](https://playvortex.io). 
 
 Suggested First Steps: Open the template in Vortex Studio and play it. Then review the config and tweak any settings you may wish to have. 
